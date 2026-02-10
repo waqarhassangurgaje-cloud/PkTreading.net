@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKtreading VIP Official</title>
+    <style>
+        :root { --primary: #880e4f; --accent: #e91e63; --white: #ffffff; --bg: #f4f4f4; --gold: #ffcc00; --green: #28a745; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg); padding-bottom: 60px; overflow-x: hidden; }
+        .hidden { display: none !important; }
+        .container { max-width: 500px; margin: auto; padding: 15px; }
+        
+        /* Header */
+        header { 
+            background: linear-gradient(135deg, var(--primary), var(--accent)); 
+            color: white; padding: 25px; text-align: center; font-size: 24px; font-weight: bold; 
+            border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Balance Card */
+        .card { background: var(--white); padding: 20px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .balance-card { 
+            background: linear-gradient(to bottom, #4a001f, #880e4f); 
+            color: white; padding: 40px 20px; border-radius: 25px; text-align: center; margin-top: -30px; 
+        }
+        .balance-card h1 { font-size: 48px; color: var(--gold); margin: 10px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+
+        /* Goal Circle 90% */
+        .goal-flex { display: flex; align-items: center; justify-content: space-between; padding: 20px; background: white; border-radius: 20px; margin: 15px 0; border: 1px solid #eee; }
+        .circle-progress {
+            position: relative; width: 100px; height: 100px;
+            background: conic-gradient(var(--accent) 90%, #eee 0);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+        .circle-progress::after {
+            content: "90%"; position: absolute; width: 80px; height: 80px;
+            background: white; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-weight: bold; font-size: 20px; color: var(--primary);
+        }
+
+        /* Buttons Grid */
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+        .btn-main { 
+            padding: 18px; border-radius: 18px; border: none; color: white; 
+            font-weight: bold; cursor: pointer; font-size: 16px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+        }
+
+        /* Plans List */
+        .plan-item { 
+            background: white; padding: 20px; border-radius: 15px; margin-bottom: 12px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            border-left: 6px solid var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .plan-item b { font-size: 20px; color: var(--primary); }
+        .plan-item p { margin: 5px 0 0; color: var(--green); font-weight: bold; font-size: 14px; }
+
+        /* Admin UI */
+        .admin-box { background: white; border-radius: 15px; padding: 15px; margin-bottom: 20px; border-top: 5px solid var(--primary); }
+        table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
+        th, td { border: 1px solid #eee; padding: 10px; text-align: left; }
+        th { background: #f8f9fa; }
+        input { width: 100%; padding: 14px; margin: 10px 0; border-radius: 12px; border: 1px solid #ddd; box-sizing: border-box; }
+        .btn-vip { background: var(--accent); color: white; border: none; padding: 16px; border-radius: 12px; width: 100%; font-weight: bold; cursor: pointer; font-size: 16px; }
+    </style>
+</head>
+<body onload="startApp()">
+
+<header>PKtreading VIP</header>
+
+<div id="v-login" class="container">
+    <div class="card">
+        <h2 style="text-align:center">Welcome Back</h2>
+        <input type="number" id="u-phone" placeholder="Phone Number">
+        <input type="password" id="u-pass" placeholder="Password">
+        <input type="number" id="u-ref-by" placeholder="Referral Phone (Optional)">
+        <button class="btn-vip" onclick="doLogin()">Login Account</button>
+        <p onclick="goAdmin()" style="text-align:center; color:var(--accent); cursor:pointer; font-weight:bold; margin-top:20px;">Open Admin Master</p>
+    </div>
+</div>
+
+<div id="v-dash" class="container hidden">
+    <div class="balance-card">
+        <span>Available Balance</span>
+        <h1 id="user-bal">Rs 0</h1>
+        <p id="ref-bonus-tag" style="font-size:12px; color:var(--gold)">Referral Commission: Rs 0</p>
+    </div>
+
+    <div class="action-grid">
+        <button class="btn-main" style="background:var(--green)" onclick="showV('v-plans')">➕ Plan Active</button>
+        <button class="btn-main" style="background:var(--accent)" onclick="showV('v-withdraw')">💰 Withdrawal</button>
+    </div>
+
+    <div class="goal-flex">
+        <div>
+            <h3 style="margin:0; color:var(--primary);">Trading Performance</h3>
+            <p style="margin:5px 0; font-size:12px; color:gray;">System Accuracy: 90%</p>
+            <span style="color:var(--green); font-weight:bold; font-size:12px;">● Market Live</span>
+        </div>
+        <div class="circle-progress"></div>
+    </div>
+</div>
+
+<div id="v-plans" class="container hidden">
+    <button onclick="showV('v-dash')" style="margin-bottom:15px; border:none; background:none; font-weight:bold; color:var(--primary); cursor:pointer;">← Dashboard</button>
+    <div id="plans-display"></div>
+</div>
+
+<div id="v-pay" class="container hidden">
+    <div class="card">
+        <h3 id="pay-title">Activate Plan</h3>
+        <div style="background:#fff3f3; padding:15px; border-radius:15px; border:1px dashed var(--accent); margin-bottom:15px;">
+            <p><b>JazzCash:</b> <span id="u-j-no">03012472206</span> (<span id="u-j-nm">Manghir</span>)</p>
+            <p><b>EasyPaisa:</b> <span id="u-e-no">03425450883</span> (<span id="u-e-nm">Razzaqe</span>)</p>
+        </div>
+        <input type="text" id="u-tid" placeholder="Enter 11-digit TID">
+        <button class="btn-vip" onclick="submitTID()">Submit TID for Approval</button>
+    </div>
+</div>
+
+<div id="v-withdraw" class="container hidden">
+    <div class="card">
+        <h3>Withdraw Profit</h3>
+        <input type="number" id="w-amt" placeholder="Amount (Min 100)">
+        <input type="text" id="w-num" placeholder="Account Number">
+        <button class="btn-vip" onclick="submitWithdraw()">Confirm Withdrawal</button>
+        <button onclick="showV('v-dash')" style="background:none; border:none; width:100%; margin-top:15px; color:gray;">Back</button>
+    </div>
+</div>
+
+<div id="v-admin" class="container hidden" style="max-width: 600px;">
+    <div class="card" style="background:#333; color:gold;">
+        <h2 style="margin:0">Admin Master Panel</h2>
+        <button onclick="location.reload()" style="float:right; margin-top:-25px;">Logout</button>
+    </div>
+
+    <div class="admin-box">
+        <h3>⚙️ Change Names & Numbers</h3>
+        <input type="text" id="adm-j-no" placeholder="JazzCash Number">
+        <input type="text" id="adm-j-nm" placeholder="JazzCash Name">
+        <input type="text" id="adm-e-no" placeholder="EasyPaisa Number">
+        <input type="text" id="adm-e-nm" placeholder="EasyPaisa Name">
+        <button class="btn-vip" style="background:var(--green)" onclick="updateSettings()">Save All Details</button>
+    </div>
+
+    <div class="admin-box" style="border-top-color: var(--accent);">
+        <h3>📥 Plan Activation Requests</h3>
+        <table>
+            <thead><tr><th>User</th><th>Plan</th><th>Ref By</th><th>TID</th><th>Action</th></tr></thead>
+            <tbody id="adm-plan-table"></tbody>
+        </table>
+    </div>
+
+    <div class="admin-box" style="border-top-color: var(--gold);">
+        <h3>💸 Withdrawal Approval</h3>
+        <table>
+            <thead><tr><th>User</th><th>Amount</th><th>Number</th><th>Action</th></tr></thead>
+            <tbody id="adm-win-table"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const plansData = [1000, 2000, 3000, 5000, 10000, 20000, 30000, 50000, 75000, 100000];
+    let userBalance = 0;
+    let refEarnings = 0;
+    let currentSelectedPlan = 0;
+
+    function startApp() {
+        const display = document.getElementById('plans-display');
+        plansData.forEach(p => {
+            display.innerHTML += `
+                <div class="plan-item">
+                    <div><b>Rs ${p.toLocaleString()}</b><p>Daily Profit: Rs ${(p*0.2).toLocaleString()}</p></div>
+                    <button onclick="openPayment(${p})" style="background:var(--primary); color:white; border:none; padding:10px 18px; border-radius:10px; cursor:pointer;">Activate</button>
+                </div>`;
+        });
+        syncSettings();
+    }
+
+    function showV(id) {
+        document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function doLogin() { if(document.getElementById('u-phone').value) showV('v-dash'); }
+    function goAdmin() { if(prompt("Password:") === "Waqar786") showV('v-admin'); }
+
+    function openPayment(amt) {
+        currentSelectedPlan = amt;
+        document.getElementById('pay-title').innerText = "Activate Rs " + amt;
+        showV('v-pay');
+    }
+
+    function updateSettings() {
+        localStorage.setItem("j_no", document.getElementById('adm-j-no').value);
+        localStorage.setItem("j_nm", document.getElementById('adm-j-nm').value);
+        localStorage.setItem("e_no", document.getElementById('adm-e-no').value);
+        localStorage.setItem("e_nm", document.getElementById('adm-e-nm').value);
+        alert("Settings Updated!"); syncSettings();
+    }
+
+    function syncSettings() {
+        if(localStorage.getItem("j_no")) {
+            document.getElementById('u-j-no').innerText = localStorage.getItem("j_no");
+            document.getElementById('u-j-nm').innerText = localStorage.getItem("j_nm");
+            document.getElementById('u-e-no').innerText = localStorage.getItem("e_no");
+            document.getElementById('u-e-nm').innerText = localStorage.getItem("e_nm");
+        }
+    }
+
+    function submitTID() {
+        const tid = document.getElementById('u-tid').value;
+        const user = document.getElementById('u-phone').value;
+        const ref = document.getElementById('u-ref-by').value || "None";
+        if(!tid) return alert("Please enter TID");
+
+        const row = document.getElementById('adm-plan-table').insertRow();
+        row.innerHTML = `<td>${user}</td><td>Rs ${currentSelectedPlan}</td><td>${ref}</td><td>${tid}</td>
+        <td><button onclick="approvePlan(this, ${currentSelectedPlan}, '${ref}')">Approve</button></td>`;
+        alert("Sent to Admin!"); showV('v-dash');
+    }
+
+    function approvePlan(btn, amt, ref) {
+        // Auto 20% Profit
+        userBalance += (amt * 0.2);
+        document.getElementById('user-bal').innerText = "Rs " + userBalance.toLocaleString();
+        
+        // Auto 5% Ref Commission
+        if(ref !== "None") {
+            refEarnings += (amt * 0.05);
+            document.getElementById('ref-bonus-tag').innerText = "Referral Commission: Rs " + refEarnings.toLocaleString();
+        }
+        
+        btn.parentElement.innerHTML = "<b style='color:green'>Approved ✅</b>";
+    }
+
+    function submitWithdraw() {
+        const amt = document.getElementById('w-amt').value;
+        const num = document.getElementById('w-num').value;
+        const user = document.getElementById('u-phone').value;
+        
+        const row = document.getElementById('adm-win-table').insertRow();
+        row.innerHTML = `<td>${user}</td><td>Rs ${amt}</td><td>${num}</td>
+        <td><button onclick="this.innerText='Paid ✅'; this.disabled=true;">Approve</button></td>`;
+        alert("Withdrawal Requested!"); showV('v-dash');
+    }
+</script>
+
+</body>
+</html>
